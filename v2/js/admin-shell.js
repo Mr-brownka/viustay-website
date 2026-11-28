@@ -1,7 +1,7 @@
 // Admin (item 23): 5 sections (Today, Bookings, Homes, People, Settings), the Today to-do list and the details drawer.
 (function () {
   var V = window.V, $ = V.$;
-  var SUBS = { bookings: ['trips', 'stays'], homes: ['buildings', 'hosts', 'properties'], people: ['agents', 'requests', 'messages'], settings: ['fares', 'survey'] };
+  var SUBS = { bookings: ['trips', 'stays'], homes: ['buildings', 'hosts', 'properties'], people: ['agents', 'requests', 'messages', 'tours'], settings: ['fares', 'survey'] };
   var sec = 'today', sel = null, todayData = null;
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }

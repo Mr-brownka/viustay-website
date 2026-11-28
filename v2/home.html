@@ -32,12 +32,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Viustay">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="css/styles.css?v=41">
-<link rel="stylesheet" href="css/glass.css?v=41">
-<link rel="stylesheet" href="css/trips.css?v=41">
+<link rel="stylesheet" href="css/styles.css?v=43">
+<link rel="stylesheet" href="css/glass.css?v=43">
+<link rel="stylesheet" href="css/trips.css?v=43">
 <link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/ui.css?v=41">
-<link rel="stylesheet" href="css/app.css?v=41">
+<link rel="stylesheet" href="css/ui.css?v=43">
+<link rel="stylesheet" href="css/app.css?v=43">
 <script src="js/look.js"></script>
 </head>
 <body data-header="main">
@@ -72,6 +72,8 @@
           <h1 id="l-title" style="font-size:clamp(28px,4vw,34px)"></h1>
           <span id="l-sub" style="font-size:16px;color:var(--muted)"></span>
         </div>
+        <div class="lp-trust"><span class="lp-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.3 14.2L6.6 12l1.5-1.5 2.6 2.6 5.2-5.2 1.5 1.5z"/></svg><span data-i18n>Verified by Viustay</span></span><span class="lp-trust-t" data-i18n>We visited this place and checked the photos match.</span></div>
+        <div class="lp-hl" id="l-hl"></div>
         <div class="stack-sm">
           <h2 style="font-size:20px;color:var(--ink)" data-i18n>What's included</h2>
           <div class="amenities" id="l-amenities"></div>
@@ -87,6 +89,11 @@
         <div class="stack-sm" id="l-notes-wrap">
           <h2 style="font-size:20px;color:var(--ink)" data-i18n>Our agent's notes</h2>
           <p id="l-notes" style="margin:0;font-size:16px;line-height:1.55;color:var(--muted)"></p>
+        </div>
+        <div class="stack-sm hidden" id="l-xp-wrap">
+          <h2 style="font-size:20px;color:var(--ink)" data-i18n>Things to do nearby</h2>
+          <p class="note" style="margin:-4px 0 4px" data-i18n>Tap what you like. We'll WhatsApp you the price and dates.</p>
+          <div class="xp-row" id="l-xp"></div>
         </div>
         <div class="stack-sm">
           <h2 style="font-size:20px;color:var(--ink)" data-i18n>How it works</h2>
@@ -105,12 +112,13 @@
   </div>
 </main>
 <footer id="site-footer"></footer>
-<script src="js/lang.js?v=41"></script>
+<script src="js/lang.js?v=43"></script>
 <script src="js/i18n.js"></script>
 <script src="js/config.js"></script>
-<script src="js/common.js?v=41"></script>
+<script src="js/common.js?v=43"></script>
 <script src="js/install.js"></script>
-<script src="js/app.js?v=41"></script>
-<script src="js/listing.js?v=41"></script>
+<script src="js/app.js?v=43"></script>
+<script src="js/experiences.js?v=43"></script>
+<script src="js/listing.js?v=43"></script>
 </body>
 </html>

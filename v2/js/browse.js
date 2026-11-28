@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var BEDS = [['', 'Any'], ['0', 'Studio'], ['1', '1 bed'], ['2', '2 bed'], ['3', '3+ bed']];
   var PRICES = { long: [[0, 'Any'], [30000, 'Up to 30k'], [45000, 'Up to 45k'], [70000, 'Up to 70k'], [100000, 'Up to 100k']],
     short: [[0, 'Any'], [5000, 'Up to 5k'], [8000, 'Up to 8k'], [12000, 'Up to 12k'], [20000, 'Up to 20k']] };
-  var STAYS = [['long', 'Monthly rent'], ['short', 'Stay a few nights']];
+  var STAYS = [['short', 'Stays'], ['long', 'Monthly rent']];
   var params = new URLSearchParams(window.location.search);
   var state = { stay: params.get('stay') === 'short' ? 'short' : 'long', area: params.get('area') || '', beds: params.get('beds') || '', max: Number(params.get('max') || 0) };
   V.$('#browse-cards').innerHTML = V.skel.cards(6);
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }).join('') + (feat.length ? '<section class="grp"><div class="hx-h"><h2>' + V.esc(T('Featured homes')) + '</h2></div><div class="hx-row">' + feat.map(V.cardHTML).join('') + '</div></section>' : '');
       } else { box.className = 'cards'; box.innerHTML = list.map(V.cardHTML).join(''); }
       // phone bar: segmented control + filters count
-      V.$('#seg').classList.toggle('r', sh);
+      V.$('#seg').classList.toggle('r', !sh);
       Array.prototype.forEach.call(document.querySelectorAll('#seg button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-stay') === state.stay)); });
       V.$('#fcount').textContent = [state.area, state.beds, state.max].filter(Boolean).length || '';
       var q = new URLSearchParams();

@@ -22,12 +22,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Viustay">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="css/styles.css?v=41">
-<link rel="stylesheet" href="css/glass.css?v=41">
-<link rel="stylesheet" href="css/admin.css?v=41">
-<link rel="stylesheet" href="css/trips.css?v=41">
+<link rel="stylesheet" href="css/styles.css?v=43">
+<link rel="stylesheet" href="css/glass.css?v=43">
+<link rel="stylesheet" href="css/admin.css?v=43">
+<link rel="stylesheet" href="css/trips.css?v=43">
 <link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/ui.css?v=41">
+<link rel="stylesheet" href="css/ui.css?v=43">
 <script src="js/look.js"></script>
 </head>
 <body data-no-launch data-no-lang data-no-looks data-header="flow" data-steps="0" data-no-wa>
@@ -72,6 +72,7 @@
     <button type="button" class="tab" data-sec-of="people" data-tab="agents" aria-pressed="false">Agents &amp; pay</button>
     <button type="button" class="tab" data-sec-of="people" data-tab="requests" aria-pressed="false">Home requests</button>
     <button type="button" class="tab" data-sec-of="people" data-tab="messages" aria-pressed="false">Messages</button>
+    <button type="button" class="tab" data-sec-of="people" data-tab="tours" aria-pressed="false">Tour interest</button>
     <button type="button" class="tab" data-sec-of="settings" data-tab="fares" aria-pressed="false">Fares &amp; fees</button>
     <button type="button" class="tab" data-sec-of="settings" data-tab="survey" aria-pressed="false">Field survey</button>
   </div>
@@ -90,23 +91,25 @@
   <main class="dash-main hidden" id="s-main"></main>
   <main class="dash-main hidden" id="t-main"></main>
   <main class="dash-main hidden" id="b-main"></main>
+  <main class="dash-main hidden" id="x-main"></main>
   </div>
   <div class="ad-drawer hidden" id="ad-drawer" role="dialog" aria-modal="true" aria-label="Details"><div class="ad-scrim" data-dclose></div><div class="ad-panel"><button type="button" class="ad-x" data-dclose aria-label="Close">✕</button><div id="ad-dbody"></div></div></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="js/lang.js?v=41"></script>
+<script src="js/lang.js?v=43"></script>
 <script src="js/i18n.js"></script>
 <script src="js/config.js"></script>
-<script src="js/common.js?v=41"></script>
+<script src="js/common.js?v=43"></script>
 <script src="js/install.js"></script>
 <script src="js/survey-config.js"></script>
 <script src="js/survey.js"></script>
 <script src="js/trip-math.js"></script>
-<script src="js/trips-admin.js?v=41"></script>
-<script src="js/buildings-admin.js?v=41"></script>
-<script src="js/hosts-admin.js?v=41"></script>
-<script src="js/admin.js?v=41"></script>
-<script src="js/admin-shell.js?v=41"></script>
+<script src="js/trips-admin.js?v=43"></script>
+<script src="js/buildings-admin.js?v=43"></script>
+<script src="js/hosts-admin.js?v=43"></script>
+<script src="js/tours-admin.js?v=43"></script>
+<script src="js/admin.js?v=43"></script>
+<script src="js/admin-shell.js?v=43"></script>
 </body>
 </html>

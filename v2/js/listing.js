@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('#listing').classList.remove('hidden');
     document.title = V.typeLabel(l) + ', ' + (l.road || l.area) + ' | Viustay';
     $('#l-title').textContent = V.typeLabel(l) + ', ' + (l.road || l.area);
-    var sub = [l.area + ', Nairobi', V.typeLabel(l)];
+    var sub = [V.place ? V.place(l) : l.area + ', Nairobi', V.typeLabel(l)];
     if (l.bathrooms) sub.push(T('{n} bath', { n: l.bathrooms }));
     if (sh) sub.push(T('Up to {n} guests', { n: l.max_guests }));
     else {
@@ -26,6 +26,13 @@ document.addEventListener('DOMContentLoaded', function () {
       if (l.furnished) sub.push(/^y/i.test(l.furnished) ? T('Furnished') : T('Unfurnished'));
     }
     $('#l-sub').textContent = sub.join(' · ');
+    var HL = sh ? [['<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 12h4M16 10v4"/>', T('Pay by M-Pesa'), T('Pay in full when you book. No card needed.')],
+        ['<path d="M8 10V7a4 4 0 0 1 8 0v3"/><rect x="5" y="10" width="14" height="10" rx="2"/>', T('Check in from {t}', { t: l.check_in }), T('Check-in details the day before')],
+        ['<path d="M4 12a8 8 0 0 1 16 0v6a2 2 0 0 1-2 2h-1v-6h3M4 12v6a2 2 0 0 0 2 2h1v-6H4"/>', T('WhatsApp help, 7 days'), T('English, Kiswahili and Somali.')]]
+      : [['<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>', T('See it before you rent'), T('Book a viewing; our agent walks you through.')],
+        ['<path d="M5 16V11l2.2-4.4A2 2 0 0 1 9 5.5h6a2 2 0 0 1 1.8 1.1L19 11v5"/><path d="M3.5 16h17v2.5a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1V18H7v.5a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1z"/>', T('One trip, up to 3 homes'), T('We drive you to all of them in one go.')],
+        ['<path d="M4 12a8 8 0 0 1 16 0v6a2 2 0 0 1-2 2h-1v-6h3M4 12v6a2 2 0 0 0 2 2h1v-6H4"/>', T('WhatsApp help, 7 days'), T('English, Kiswahili and Somali.')]];
+    $('#l-hl').innerHTML = HL.map(function (h) { return '<div><svg viewBox="0 0 24 24" aria-hidden="true">' + h[0] + '</svg><span><b>' + V.esc(h[1]) + '</b><small>' + V.esc(h[2]) + '</small></span></div>'; }).join('');
     $('#l-price').innerHTML = 'KES ' + V.money(V.price(l)) + ' <small>' + V.esc(V.per(l)) + '</small>';
     var inc = sh && l.includedList.length ? l.includedList : l.amenityList;
     $('#l-amenities').innerHTML = inc.map(function (a) { return '<span>' + V.esc(T(a)) + '</span>'; }).join('') || '<span>' + V.esc(T('Ask us for details')) + '</span>';
@@ -47,7 +54,8 @@ document.addEventListener('DOMContentLoaded', function () {
       if (l.rulesList.length) { $('#l-rules-wrap').classList.remove('hidden'); $('#l-rules').innerHTML = l.rulesList.map(function (r) { return '<li>' + V.esc(T(r)) + '</li>'; }).join(''); }
       $('#l-how').innerHTML = how([['1 · ' + T('Book'), T('Pick your dates and pay by M-Pesa')], ['2 · ' + T('Get details'), T('Check-in details the day before')], ['3 · ' + T('Arrive'), T('We meet you or you check yourself in')]]);
       $('#l-loc-note').textContent = T('The exact address is shared after you book.');
-      $('#l-book').href = 'stay.html?id=' + encodeURIComponent(l.id); $('#l-book').textContent = T('Book your stay');
+      $('#l-book').href = 'stay.html?id=' + encodeURIComponent(l.id); $('#l-book').textContent = T('Reserve');
+      if (V.XP) { $('#l-xp-wrap').classList.remove('hidden'); V.XP.mount($('#l-xp'), { area: l.area, listing: l.id, source: 'stay-page' }); }
       $('#l-wa').href = V.wa('Hi Viustay, I\'m interested in the short stay ' + l.id + ' (' + (l.road || l.area) + ').');
     } else {
       $('#l-facts').innerHTML = row(T('Deposit'), l.deposit || '–') + row(T('Available'), l.available_from || T('Now')) + row(T('Viewing fee'), V.cfg.VIEWING_FEE_TEXT || '–');

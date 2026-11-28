@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Viustay | Find your place in Nairobi</title>
+<title>Viustay | Stays and homes in Kenya</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Viustay">
 <meta property="og:title" content="Viustay | Find your place in Nairobi">
@@ -34,72 +34,62 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Viustay">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="css/styles.css?v=42">
-<link rel="stylesheet" href="css/glass.css?v=42">
+<link rel="stylesheet" href="css/styles.css?v=43">
+<link rel="stylesheet" href="css/glass.css?v=43">
 <link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/ui.css?v=42">
-<link rel="stylesheet" href="css/app.css?v=42">
-<link rel="stylesheet" href="css/explore.css?v=42">
+<link rel="stylesheet" href="css/ui.css?v=43">
+<link rel="stylesheet" href="css/app.css?v=43">
+<link rel="stylesheet" href="css/explore.css?v=43">
 <script src="js/look.js"></script>
 </head>
 <body data-header="main" data-page="explore" data-no-ai>
 <header id="site-header"></header>
-<main class="ex">
-  <div class="ex-top">
-    <section class="ex-hero" id="ex-hero">
-      <span class="ex-loc"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-i18n>Nairobi, Kenya</span></span>
-      <h1 data-i18n>Find a place that feels right.</h1>
-      <p data-i18n>Verified homes. Less searching. A simpler move.</p>
-    </section>
-    <div class="ex-side">
-      <h2 class="ex-title" data-i18n>Find your place in Nairobi</h2>
-      <button type="button" class="ex-where" id="ex-where" aria-haspopup="dialog"><span class="ex-wgo"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><b data-i18n>Where do you want to live?</b></button>
-      <div class="ex-chips" id="ex-chips"></div>
-      <div class="ex-ai-lap"><a class="ex-ai" href="ai.html"><span class="ex-ai-orb"></span><span class="ex-ai-t"><b data-i18n>Not sure where to live?</b><span data-i18n>Viu AI compares areas, budgets and homes for you.</span></span><em data-i18n>Ask Viu AI</em></a></div>
+<main class="abx" id="ab">
+  <div class="ab-band" id="ab-band">
+    <div class="ab-band-in">
+      <button type="button" class="ab-pill" id="ab-pill" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span><b data-i18n>Where to?</b><small id="ab-pill-s">Anywhere · Any week · Add guests</small></span></button>
+      <div class="ab-tabs" role="tablist" aria-label="What are you looking for">
+        <button type="button" role="tab" class="ab-tab" data-tab="stays" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19c3-1.5 6-1.5 9 0s6 1.5 9 0"/><path d="M12 15V5"/><path d="M12 5c-3 0-6 1.5-7 4h14c-1-2.5-4-4-7-4z"/></svg><span data-i18n>Stays</span></button>
+        <button type="button" role="tab" class="ab-tab" data-tab="monthly" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n>Monthly rent</span></button>
+      </div>
+      <div class="ab-bar" id="ab-bar" role="group" aria-label="Search">
+        <button type="button" class="ab-seg ab-seg-w" data-step="where"><b data-i18n>Where</b><span id="ab-s-where" data-i18n>Search destinations</span></button><i></i>
+        <button type="button" class="ab-seg" data-step="when" data-only="stays"><b data-i18n>Check in</b><span id="ab-s-in" data-i18n>Add dates</span></button><i data-only="stays"></i>
+        <button type="button" class="ab-seg" data-step="when" data-only="stays"><b data-i18n>Check out</b><span id="ab-s-out" data-i18n>Add dates</span></button><i data-only="stays"></i>
+        <button type="button" class="ab-seg" data-step="who" data-only="stays"><b data-i18n>Who</b><span id="ab-s-who" data-i18n>Add guests</span></button>
+        <button type="button" class="ab-seg" data-step="beds" data-only="monthly" hidden><b data-i18n>Bedrooms</b><span id="ab-s-beds" data-i18n>Any</span></button><i data-only="monthly" hidden></i>
+        <button type="button" class="ab-seg" data-step="budget" data-only="monthly" hidden><b data-i18n>Budget</b><span id="ab-s-budget" data-i18n>Any budget</span></button>
+        <button type="button" class="ab-go" id="ab-go" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-i18n>Search</span></button>
+      </div>
     </div>
+    <div class="ab-cats-wrap"><div class="ab-cats" id="ab-cats" role="group" aria-label="Categories"></div></div>
   </div>
-  <div class="ex-wrap">
-    <section class="ex-sec">
-      <div class="ex-h"><span><h2 id="ex-homes-h">Verified homes for monthly rent</h2><small id="ex-homes-s">Visited and checked by Viustay</small></span><a id="ex-homes-all" href="homes.html" data-i18n>See all</a></div>
-      <div class="ex-row cards-row" id="ex-homes"></div>
-    </section>
-    <div class="ex-ai-ph"><a class="ex-ai" href="ai.html"><span class="ex-ai-orb"></span><span class="ex-ai-t"><b data-i18n>Not sure where to live?</b><span data-i18n>Viu AI compares areas, budgets and homes for you.</span></span><em data-i18n>Ask Viu AI</em></a></div>
-    <section class="ex-sec">
-      <div class="ex-h"><span><h2 data-i18n>Explore by neighbourhood</h2><small data-i18n>Where Viustay has verified homes</small></span><a href="homes.html" data-i18n>See all</a></div>
-      <div class="ex-row" id="ex-hoods"></div>
-    </section>
-    <section class="ex-how">
-      <h2 data-i18n>How Viustay works</h2>
-      <ol>
-        <li><b data-i18n>Tell us what you need</b><span data-i18n>Search, answer a few quick questions, or ask Viu AI.</span><a class="ex-guide" href="find.html" data-i18n>Answer a few quick questions ›</a></li>
-        <li><b data-i18n>Save up to 3 homes</b><span data-i18n>Every home is visited and checked by Viustay.</span></li>
-        <li><b data-i18n>See them in one trip</b><span data-i18n>We take you to all of them in one organised viewing.</span></li>
-      </ol>
-    </section>
-    <a class="ex-owner" href="owners.html"><span><small data-i18n>For property owners</small><b data-i18n>Vacant units? We fill them.</b></span><em data-i18n>List a property</em></a>
+  <div class="ab-wrap">
+    <div id="ab-rows"></div>
+    <a class="ab-ai" href="ai.html"><span class="ab-ai-orb"></span><span class="ab-ai-t"><b data-i18n>Not sure where to go?</b><span data-i18n>Viu AI plans stays and finds homes for you.</span></span><em data-i18n>Ask Viu AI</em></a>
+    <a class="ab-owner" href="owners.html"><span><small data-i18n>List your place</small><b data-i18n>Vacant units? We fill them.</b></span><em data-i18n>Get started</em></a>
   </div>
 </main>
-<div class="ex-pick" id="ex-pick" role="dialog" aria-modal="true" aria-labelledby="ex-pick-h" hidden>
-  <div class="ex-pick-in">
-    <div class="ex-pick-top"><button type="button" class="ex-back" id="ex-back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b id="ex-pick-h" data-i18n>Where in Nairobi?</b></div>
-    <form class="ex-sin" id="ex-sin" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="ex-q" type="search" placeholder="Type an area or building" data-i18n-ph autocomplete="off" enterkeyhint="search"></form>
-    <div class="ex-list" id="ex-list"></div>
-  </div>
-</div>
-<div class="ex-ask" id="ex-ask" role="dialog" aria-modal="true" aria-labelledby="ex-ask-h" hidden>
-  <div class="ex-scrim" data-close></div>
-  <div class="ex-bsh"><i class="ex-grab"></i><b id="ex-ask-h"></b><span class="ex-ask-s" data-i18n>One tap and we show you the homes.</span>
-    <button type="button" class="ex-big" data-stay="long"><span class="ex-bi"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span><b data-i18n>Monthly rent</b><small data-i18n>A home to live in · pay per month</small></span></button>
-    <button type="button" class="ex-big" data-stay="short"><span class="ex-bi"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></svg></span><span><b data-i18n>A few nights</b><small data-i18n>Furnished · pay per night by M-Pesa</small></span></button>
+<div class="ab-sheet" id="ab-sheet" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="ab-scrim" data-close></div>
+  <div class="ab-sh">
+    <div class="ab-sh-top"><button type="button" class="ab-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="ab-tabs ab-tabs-sm" role="tablist" aria-label="What are you looking for">
+        <button type="button" role="tab" class="ab-tab" data-tab="stays" aria-selected="true"><span data-i18n>Stays</span></button>
+        <button type="button" role="tab" class="ab-tab" data-tab="monthly" aria-selected="false"><span data-i18n>Monthly rent</span></button>
+      </div><span style="width:36px"></span></div>
+    <div class="ab-sh-body" id="ab-sh-body"></div>
+    <div class="ab-sh-foot"><button type="button" class="ab-clear" id="ab-clear" data-i18n>Clear all</button><button type="button" class="ab-search" id="ab-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-i18n>Search</span></button></div>
   </div>
 </div>
 <footer id="site-footer"></footer>
-<script src="js/lang.js?v=42"></script>
+<script src="js/lang.js?v=43"></script>
 <script src="js/i18n.js"></script>
 <script src="js/config.js"></script>
-<script src="js/common.js?v=42"></script>
+<script src="js/common.js?v=43"></script>
 <script src="js/install.js"></script>
-<script src="js/app.js?v=42"></script>
-<script src="js/explore.js?v=42"></script>
+<script src="js/app.js?v=43"></script>
+<script src="js/experiences.js?v=43"></script>
+<script src="js/explore.js?v=43"></script>
 </body>
 </html>

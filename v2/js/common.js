@@ -68,7 +68,7 @@
           '<nav class="site-nav" aria-label="Main">' +
           (owners
             ? '<a href="index.html">' + T('Find a home') + '</a><a href="owners.html#how">' + T('How it works') + '</a><a href="owners.html#caretakers">' + T('Caretakers') + '</a>'
-            : '<a href="index.html">' + T('Explore') + '</a><a href="homes.html">' + T('All homes') + '</a><a href="saved.html">' + T('Saved') + '</a><a href="trip.html">' + T('My Plans') + '</a><a href="owners.html">' + T('For owners') + '</a>' +
+            : '<a href="index.html">' + T('Stays') + '</a><a href="index.html?tab=monthly">' + T('Monthly rent') + '</a><a href="saved.html">' + T('Saved') + '</a><a href="trip.html">' + T('Trips') + '</a><a href="owners.html">' + T('List your place') + '</a>' +
               '<details class="nav-more"><summary>' + T('More') + '</summary><div class="nav-more-list"><a href="how-it-works.html">' + T('How it works') + '</a><a href="about.html">' + T('About') + '</a><a href="list-property.html">' + T('List your property') + '</a><a href="contact.html">' + T('Contact') + '</a></div></details>' +
               '<a class="nav-extra" href="how-it-works.html">' + T('How it works') + '</a><a class="nav-extra" href="about.html">' + T('About') + '</a><a class="nav-extra" href="contact.html">' + T('Contact') + '</a>') +
           '</nav><div class="header-actions">' +
@@ -89,11 +89,12 @@
     // Bottom tab bar on phones (item 24): Home, Homes, Short stays, My bookings, Help
     if (kind === 'main' && !body.hasAttribute('data-no-tabs')) {
       var here = (location.pathname.split('/').pop() || 'index.html'), q = location.search;
-      var cur = here === 'trip.html' ? 'b' : here === 'saved.html' ? 's' : here === 'ai.html' || here === 'amina.html' ? 'a' : here === 'index.html' || here === 'homes.html' || here === 'home.html' || here === 'matches.html' || here === 'reels.html' ? 'i' : '';
+      var cur = here === 'trip.html' ? 'b' : here === 'saved.html' ? 's' : here === 'me.html' ? 'p' : here === 'ai.html' || here === 'amina.html' ? 'a' : here === 'index.html' || here === 'homes.html' || here === 'home.html' || here === 'matches.html' || here === 'reels.html' ? 'i' : '';
       var TAB = [['i', 'index.html', 'Explore', '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'],
-        ['a', 'ai.html', 'Viu AI', ''],
         ['s', 'saved.html', 'Saved', '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],
-        ['b', 'trip.html', 'My Plans', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>']];
+        ['b', 'trip.html', 'Trips', '<path d="M12 2.5C8 2.5 5 5.5 5 9.5c0 5 7 11.5 7 11.5s7-6.5 7-11.5c0-4-3-7-7-7z"/><circle cx="12" cy="9.3" r="2.2"/>'],
+        ['a', 'ai.html', 'Viu AI', ''],
+        ['p', 'me.html', 'Profile', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>']];
       var tb = document.createElement('nav'); tb.className = 'tabbar'; tb.setAttribute('aria-label', T('App'));
       tb.innerHTML = TAB.map(function (t) {
         return '<a href="' + t[1] + '"' + (t[0] === 'w' ? ' target="_blank" rel="noopener"' : '') + (t[0] === cur ? ' class="on" aria-current="page"' : '') + '><i>' + (t[0] === 'a' ? V.sphere(24, true) : '<svg viewBox="0 0 24 24">' + t[3] + '</svg>') + '</i>' + T(t[2]) + '</a>';
@@ -106,7 +107,7 @@
       foot.innerHTML =
         '<div class="container footer-grid">' +
         '<div class="footer-brand brand" style="display:block"><img class="logo-pearl" src="assets/viustay-logo-colour.svg" alt="Viustay" style="height:28px;width:auto"><img class="logo-night" src="assets/viustay-logo-white.svg" alt="Viustay" style="height:28px;width:auto"><p>' + T('Find your place. We handle the rest.') + '</p><p>' + T('Mon–Sat, 8:00 AM – 5:00 PM') + '</p></div>' +
-        '<nav aria-label="Renters"><strong>' + T('Renters') + '</strong><a href="ai.html">' + T('Ask Viu AI') + '</a><a href="homes.html">' + T('All homes') + '</a><a href="saved.html">' + T('Saved') + '</a><a href="reels.html">' + T('Home reels') + '</a><a href="homes.html?stay=short">' + T('Stay a few nights') + '</a><a href="areas.html">' + T('Area guides') + '</a><a href="trip.html">' + T('My Plans') + '</a></nav>' +
+        '<nav aria-label="Renters"><strong>' + T('Renters') + '</strong><a href="ai.html">' + T('Ask Viu AI') + '</a><a href="homes.html">' + T('All homes') + '</a><a href="saved.html">' + T('Saved') + '</a><a href="reels.html">' + T('Home reels') + '</a><a href="homes.html?stay=short">' + T('Stay a few nights') + '</a><a href="areas.html">' + T('Area guides') + '</a><a href="trip.html">' + T('Trips') + '</a></nav>' +
         '<nav aria-label="Owners"><strong>' + T('Owners') + '</strong><a href="owners.html">' + T('For owners') + '</a><a href="list-property.html">' + T('List your property') + '</a><a href="dashboard.html">' + T('Manager log in') + '</a><a href="agent.html">' + T('Agent log in') + '</a></nav>' +
         '<nav aria-label="Company"><strong>' + T('Company') + '</strong><a href="about.html">' + T('About') + '</a><a href="investors.html">' + T('Investors') + '</a><a href="faq.html">FAQ</a><a href="contact.html">' + T('Contact') + '</a></nav>' +
         '<nav aria-label="Legal"><strong>' + T('Legal') + '</strong><a href="terms.html">' + T('Terms') + '</a><a href="privacy.html">' + T('Privacy') + '</a></nav>' +
@@ -576,12 +577,14 @@
   };
   V.heart = function (id) { var on = V.Favs.has(id); return '<span class="fav" role="button" tabindex="0" data-fav="' + V.esc(id) + '" aria-pressed="' + on + '" aria-label="' + V.esc(V.t('Save')) + '"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>'; };
   V.cardHTML = function (l) {
-    var T = V.t, sh = l.stay === 'short';
-    return '<a class="card" data-id="' + V.esc(l.id) + '" href="home.html?id=' + encodeURIComponent(l.id) + '">' +
-      '<span class="photo" style="' + V.photoStyle(l.photoList[0]) + '">' + (l.photoList[0] ? '' : V.esc(T('Photo coming soon'))) + '<span class="badge">' + V.esc(T('Verified')) + '</span>' + V.heart(l.id) + '</span>' +
-      '<span class="body"><span class="price">KES ' + V.money(V.price(l)) + ' <small>' + V.esc(V.per(l)) + '</small></span>' +
-      '<span class="desc">' + V.esc(V.shortDesc(l)) + ' · ' + V.esc(l.area) + (sh ? ' · ' + V.esc(T('Up to {n} guests', { n: l.max_guests })) : '') + '</span>' +
-      '<span class="tags">' + V.esc((sh && l.includedList && l.includedList.length ? l.includedList : (l.amenityList || [])).slice(0, 3).map(function (x) { return T(x); }).join(' · ')) + '</span></span></a>';
+    var T = V.t, sh = l.stay === 'short', p = l.photoList[0];
+    var pic = p ? '' : (V.scene && V.sceneOf ? V.scene(V.sceneOf(l)) : V.esc(T('Photo coming soon')));
+    var sub = sh ? T('Up to {n} guests', { n: l.max_guests }) + (l.road ? ' · ' + l.road : '') : [l.bedrooms === 0 ? T('Studio') : l.bedrooms ? T('{n} bedroom', { n: l.bedrooms }) : '', l.road].filter(Boolean).join(' · ');
+    return '<a class="card ab-c" data-id="' + V.esc(l.id) + '" href="home.html?id=' + encodeURIComponent(l.id) + '">' +
+      '<span class="photo' + (p ? '' : ' nophoto') + '" style="' + V.photoStyle(p) + '">' + pic + '<span class="badge">' + V.esc(T('Verified')) + '</span>' + V.heart(l.id) + '</span>' +
+      '<span class="body"><span class="ttl">' + V.esc(T('{t} in {a}', { t: V.typeLabel(l), a: l.area || T('Nairobi') })) + '</span>' +
+      '<span class="desc">' + V.esc(sub) + '</span>' +
+      '<span class="price">KES ' + V.money(V.price(l)) + ' <small>' + V.esc(sh ? T('night') : T('month')) + '</small></span></span></a>';
   };
 })();
 

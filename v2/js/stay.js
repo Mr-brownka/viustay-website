@@ -174,6 +174,7 @@ document.addEventListener('DOMContentLoaded', function () {
       V.Ticket.start($('#voucher'));
       $('#done-trip').href = 'trip.html?ref=' + encodeURIComponent(t.ref);
       $('#done-wa').href = V.wa('Hi Viustay, I just paid for my stay ' + t.ref + '.');
+      if (V.XP) V.XP.mount($('#xp-after'), { area: t.area || (L && L.area), listing: t.listing_id || (L && L.id), ref: t.ref, source: 'after-pay' });
       window.scrollTo(0, 0);
       o.style.transition = 'opacity .4s'; o.style.opacity = '0'; setTimeout(function () { o.remove(); }, 450);
     }, 2600);
